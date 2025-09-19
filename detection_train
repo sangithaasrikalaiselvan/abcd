@@ -1,0 +1,45 @@
+# detection_train.py
+# pip install scikit-learn joblib
+
+from sklearn.feature_extraction.text import CountVectorizer
+from sklearn.ensemble import RandomForestClassifier
+import joblib
+
+# -------------------------------
+# 1️⃣ Sample Training Data
+# -------------------------------
+# 1 = phishing, 0 = safe
+X_train = [
+    "Verify your account immediately at http://fakebank-login.com",
+    "Win a free iPhone, click now!",
+    "Your account has been locked. Reset password at http://secure-update-paypal.com",
+    "Congratulations! You have won $1000. Claim now!",
+    "Meeting scheduled at 10 AM tomorrow in conference room.",
+    "Invoice for your recent purchase is attached.",
+    "Lunch at 1 PM in cafeteria.",
+    "Project deadline extended to next Friday.",
+    "Click here for free gift cards!",
+    "Your subscription has expired. Renew now at http://fake-subscription.com"
+]
+
+y_train = [1, 1, 1, 1, 0, 0, 0, 0, 1, 1]
+
+# -------------------------------
+# 2️⃣ Vectorize Text
+# -------------------------------
+vectorizer = CountVectorizer()
+X_train_vectorized = vectorizer.fit_transform(X_train)
+
+# -------------------------------
+# 3️⃣ Train Model
+# -------------------------------
+model = RandomForestClassifier(n_estimators=100, random_state=42)
+model.fit(X_train_vectorized, y_train)
+
+# -------------------------------
+# 4️⃣ Save Model and Vectorizer
+# -------------------------------
+joblib.dump(model, "phishing_model.pkl")
+joblib.dump(vectorizer, "vectorizer.pkl")
+
+print("✅ Training complete! Model and vectorizer saved successfully.")
