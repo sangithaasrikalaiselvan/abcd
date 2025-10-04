@@ -1,5 +1,4 @@
-# realtime_dashboard.py
-# pip install dash plotly pandas joblib
+
 
 import dash
 from dash import dcc, html, Input, Output
